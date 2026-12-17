@@ -29,3 +29,8 @@ One-line assumptions chosen when a task was ambiguous.
   `LLM_MODEL` and `ANTHROPIC_API_KEY`.
 - **Tests enter `app.router.lifespan_context(app)` explicitly** because httpx's
   `ASGITransport` does not run lifespan events (formalized in conftest in Step 5).
+- **`get_session` does not auto-commit**: commits are explicit in the service layer
+  so transaction boundaries are visible where the writes happen; exceptions roll back
+  and re-raise. `sessionmaker` lives on `app.state.sessionmaker`, engine on `app.state.engine`.
+- **Tests currently duplicate the env-cleaning fixture** across test modules;
+  Step 5's `conftest.py` centralizes it.

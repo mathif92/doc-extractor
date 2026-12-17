@@ -4,9 +4,9 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.config import Settings
+from app.db import create_engine, create_sessionmaker
 from app.logging import RequestIDMiddleware, configure_logging
 from app.routers import health
 
@@ -15,13 +15,9 @@ from app.routers import health
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings: Settings = app.state.settings
     # Creating the engine does not open a connection; /readyz checks it on demand.
-    # The connect timeout keeps /readyz answering 503 instead of hanging.
-    engine = create_async_engine(
-        settings.database_url,
-        pool_pre_ping=True,
-        connect_args={"timeout": 3.0},
-    )
+    engine = create_engine(settings)
     app.state.engine = engine
+    app.state.sessionmaker = create_sessionmaker(engine)
     try:
         yield
     finally:
