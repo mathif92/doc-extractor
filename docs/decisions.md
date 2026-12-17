@@ -19,3 +19,13 @@ One-line assumptions chosen when a task was ambiguous.
   uninitialized; the alpine image is already cached locally.
 - **Host port 55433, not 5432**: a host Postgres already listens on 127.0.0.1:5432.
 - **`ruff` rule `S` (bandit) deferred** until auth/upload land in Task 02.
+- **No module-level `app`**: served via `uvicorn app.main:create_app --factory`,
+  so importing `app.main` in tests never builds `Settings` from the environment.
+- **`make run` passes `--no-access-log`**: the request-id middleware emits the one
+  JSON access log line per request instead of uvicorn's plain-text one.
+- **Health routes read `app.state.engine`**, created and disposed in the lifespan;
+  `/readyz` catches `Exception` (not `BaseException`) so cancellation still propagates.
+- **`ANTHROPIC_API_KEY` is a `SecretStr`**; empty env strings become `None` for
+  `LLM_MODEL` and `ANTHROPIC_API_KEY`.
+- **Tests enter `app.router.lifespan_context(app)` explicitly** because httpx's
+  `ASGITransport` does not run lifespan events (formalized in conftest in Step 5).

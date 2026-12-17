@@ -13,7 +13,7 @@ down: ## Stop Postgres (keeps data)
 	$(COMPOSE) down
 
 run: ## Run the API with reload
-	$(UV) run uvicorn app.main:app --reload
+	$(UV) run uvicorn app.main:create_app --factory --reload --no-access-log
 
 test: ## Run the test suite
 	$(UV) run pytest
