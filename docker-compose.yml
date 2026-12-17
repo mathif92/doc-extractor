@@ -1,0 +1,22 @@
+services:
+  db:
+    # alpine: the image already cached here; registry pulls fail in this
+    # environment (uninitialized `pass` credential store). Still Postgres 16.
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: docextract
+      POSTGRES_PASSWORD: docextract
+      POSTGRES_DB: docextract
+    # 5432 is taken by a host Postgres; 55433 follows this machine's convention.
+    ports:
+      - "55433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docextract -d docextract"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
