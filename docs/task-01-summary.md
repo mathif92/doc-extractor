@@ -45,7 +45,6 @@ on this machine, so registry pulls need `PATH=/usr/bin:/bin docker ...`.
 
 ## Skipped
 
-- CI has not run: the repo has no remote and nothing was pushed.
 - No auth, upload, worker, metrics, or business endpoints (Tasks 02+).
 - `ruff` bandit rules (`S`) deferred until auth/upload exist.
 - Uvicorn's own non-access logs stay plain text until Task 04.
@@ -70,7 +69,7 @@ All one-line decisions are in `docs/decisions.md`. Highest-signal ones:
 | `alembic upgrade head` / `downgrade base` succeed on clean DB | Met | `tests/test_migrations.py` passed: fresh DB → tables + enum → base → only `alembic_version`, enum gone; DB dropped |
 | `make lint typecheck test` pass; tests isolated, order-independent | Met | all pass; 23 tests forward and reverse order; 0 rows left in all tables |
 | Image builds and runs as non-root | Met | `docker build` OK; `docker run --entrypoint id ... -u` → `10001`; container served `/healthz` 200, `/readyz` 200 |
-| CI workflow green on a pushed branch | **Not met** | `git remote -v` empty; 6 commits on local `main`; workflow YAML valid but unexecuted until owner pushes |
+| CI workflow green on a pushed branch | Met | Pushed to `github.com/mathif92/doc-extractor` (`main`); run 51144086321: lint, test (Postgres 16), docker all `success` |
 
 ## Defend it
 

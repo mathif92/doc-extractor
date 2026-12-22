@@ -8,8 +8,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           version: "0.13.17"
           enable-cache: true
@@ -38,8 +38,8 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql+asyncpg://docextract:docextract@localhost:5432/docextract
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           version: "0.13.17"
           enable-cache: true
@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint, test]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t docextract:ci .
       - name: Image runs as non-root
         run: test "$(docker run --rm --entrypoint id docextract:ci -u)" = "10001"

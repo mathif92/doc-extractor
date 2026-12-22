@@ -2,7 +2,7 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| 01 Foundation | built locally; CI pending push | Steps 1-6 done; criteria 1-4 verified; criterion 5 needs a push |
+| 01 Foundation | done | Steps 1-6; all 5 criteria verified; CI green on push (run 51144086321) |
 | 02 Auth + upload API | not started | |
 | 03 Worker + LLM extraction | not started | |
 | 04 Observability, deploy, portfolio | not started | |
@@ -21,7 +21,7 @@ Docker pulls on this machine only work with `/usr/local/bin` off `PATH`
 (`PATH=/usr/bin:/bin docker ...`), because Docker 29 auto-detects the stale
 `docker-credential-pass` there.
 
-Finish-task 01 done: summary + Defend it in `docs/task-01-summary.md`.
-Remaining: push a branch to make CI green (criterion 5), then owner says start
-Task 02 (`02-auth-upload-api.md`: API keys, upload/status/result endpoints,
-errors, isolation).
+Repository: https://github.com/mathif92/doc-extractor (public). CI run
+51144086321 (lint, test, docker) succeeded on the first push; workflow bumped to
+actions/checkout@v7 and astral-sh/setup-uv@v10. Task 01 is complete, including
+criterion 5. Awaiting owner go-ahead for Task 02 (`02-auth-upload-api.md`).

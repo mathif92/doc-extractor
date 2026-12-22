@@ -1,12 +1,14 @@
 # Document Extraction API
 
+[![CI](https://github.com/mathif92/doc-extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/mathif92/doc-extractor/actions/workflows/ci.yml)
+
 Upload an invoice or receipt, get validated structured JSON back.
 
 Built with FastAPI, Postgres (also the job queue), async SQLAlchemy 2.0, and the
 Anthropic SDK for extraction.
 
-> Status: **Task 01 (foundation) built locally** — health endpoints only; no upload
-> or extraction yet. The CI workflow exists but has not been run (no remote/push yet).
+> Status: **Task 01 (foundation) complete** — health endpoints only; no upload
+> or extraction yet (Tasks 02–04). CI is green on `main`.
 > See `PROGRESS.md` and `docs/task-01-summary.md`.
 
 ## Requirements
