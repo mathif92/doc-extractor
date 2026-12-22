@@ -43,6 +43,22 @@ One-line assumptions chosen when a task was ambiguous.
   invoked via `asyncio.to_thread` because its env calls `asyncio.run`.
 - **`dependency_overrides` fixture yields `app.dependency_overrides`** and clears
   it after each test; a temporary test-only route proves overriding `get_session`.
+
+## Task 01 — Step 6 (Docker + CI)
+
+- **Docker registry workaround**: Docker 29 auto-detects the user-owned stale
+  `/usr/local/bin/docker-credential-pass`; pulls only work with
+  `PATH=/usr/bin:/bin docker ...` on this machine. No system files changed.
+- **`Dockerfile` is multi-stage**: `python:3.14-slim` builder + `uv 0.13.17` copied
+  from `ghcr.io/astral-sh/uv:0.13.17`; `uv sync --frozen --no-dev` into `/opt/venv`
+  (deps layer cached on `pyproject.toml`/`uv.lock`); runtime copies venv + `app/`,
+  `migrations/`, `alembic.ini`; uid `10001`; `HEALTHCHECK` on `/healthz`.
+  `CMD` is uvicorn with `--factory --no-access-log`; migrations run with the same
+  image via `alembic upgrade head`.
+- **CI uses `actions/checkout@v4` and `astral-sh/setup-uv@v5`**; bump versions if
+  GitHub warns about deprecation (these could not be executed without pushing).
+- **`TEST_DATABASE_URL` is the only test knob** (compose locally at `:55433`,
+  Postgres 16 service at `localhost:5432` in CI).
 - **Alembic URL comes from `Settings`**, not `alembic.ini` (single source of truth);
   `migrations/env.py` prefers an explicitly set `sqlalchemy.url` so tests can override.
 - **`DocumentStatus` stored by value** (`values_callable`) so Postgres sees

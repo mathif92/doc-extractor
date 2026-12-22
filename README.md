@@ -29,6 +29,19 @@ curl -i localhost:8000/healthz   # 200, no DB access
 curl -i localhost:8000/readyz    # 200 when Postgres answers SELECT 1, else 503
 ```
 
+## Docker
+
+```sh
+docker build -t docextract .
+# apply migrations with the same image, then run the API:
+docker run --rm --network host --env-file .env docextract alembic upgrade head
+docker run --rm --network host --env-file .env -p 8000:8000 docextract
+```
+
+The image runs as non-root uid `10001`; the same image will run the worker with a
+different command once Task 03 lands. `--network host` is only so `localhost:55433`
+in `.env` reaches the compose Postgres from inside the container.
+
 ## Develop
 
 ```sh
@@ -36,6 +49,11 @@ make check      # lint + typecheck + test (what CI runs)
 make fmt        # format and autofix
 make down       # stop Postgres, keep data
 ```
+
+Tests need Postgres (compose locally, the service container in CI); override the
+target with `TEST_DATABASE_URL`. Pure config tests do not need it. The suite
+applies migrations once, truncates tables between tests, and uses a throwaway
+database for the migration up/down test.
 
 ## Layout
 
