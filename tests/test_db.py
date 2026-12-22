@@ -1,5 +1,3 @@
-import os
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -14,32 +12,8 @@ from sqlalchemy import (
     text,
 )
 
-from app.config import Environment, Settings
+from app.config import Settings
 from app.db import Base, create_engine, create_sessionmaker, get_session
-
-TEST_DATABASE_URL = os.environ.get(
-    "TEST_DATABASE_URL",
-    "postgresql+asyncpg://docextract:docextract@localhost:55433/docextract",
-)
-ENV_KEYS = (
-    "DATABASE_URL",
-    "ENV",
-    "LOG_LEVEL",
-    "MAX_UPLOAD_BYTES",
-    "LLM_MODEL",
-    "ANTHROPIC_API_KEY",
-)
-
-
-@pytest.fixture(autouse=True)
-def _ignore_local_dotenv(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.chdir(tmp_path)
-    for key in ENV_KEYS:
-        monkeypatch.delenv(key, raising=False)
-
-
-def _settings() -> Settings:
-    return Settings(database_url=TEST_DATABASE_URL, env=Environment.TEST, log_level="WARNING")
 
 
 def _fake_request(session_factory: object) -> object:
@@ -66,16 +40,16 @@ def test_naming_convention_names_constraints() -> None:
         Base.metadata.remove(table)
 
 
-async def test_session_does_not_expire_on_commit() -> None:
-    engine = create_engine(_settings())
+async def test_session_does_not_expire_on_commit(settings: Settings) -> None:
+    engine = create_engine(settings)
     session_factory = create_sessionmaker(engine)
     async with session_factory() as session:
         assert session.sync_session.expire_on_commit is False
     await engine.dispose()
 
 
-async def test_get_session_yields_working_session() -> None:
-    engine = create_engine(_settings())
+async def test_get_session_yields_working_session(settings: Settings) -> None:
+    engine = create_engine(settings)
     generator = get_session(_fake_request(create_sessionmaker(engine)))  # type: ignore[arg-type]
 
     session = await anext(generator)
@@ -85,8 +59,8 @@ async def test_get_session_yields_working_session() -> None:
     await engine.dispose()
 
 
-async def test_get_session_rolls_back_when_handler_raises() -> None:
-    engine = create_engine(_settings())
+async def test_get_session_rolls_back_when_handler_raises(settings: Settings) -> None:
+    engine = create_engine(settings)
     rollbacks: list[object] = []
 
     def _count_rollback(conn: object) -> None:

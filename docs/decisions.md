@@ -32,8 +32,17 @@ One-line assumptions chosen when a task was ambiguous.
 - **`get_session` does not auto-commit**: commits are explicit in the service layer
   so transaction boundaries are visible where the writes happen; exceptions roll back
   and re-raise. `sessionmaker` lives on `app.state.sessionmaker`, engine on `app.state.engine`.
-- **Tests currently duplicate the env-cleaning fixture** across test modules;
-  Step 5's `conftest.py` centralizes it.
+- **Tests are split into `tests/conftest.py` (fixtures) and `tests/helpers.py`
+  (plain functions/URLs)**; settings in tests use `_env_file=None`.
+- **Session `database_url` fixture runs `alembic upgrade head` once per session**
+  via `command.upgrade()` (sync fixture; `env.py` calls `asyncio.run` internally).
+- **Per-test isolation is truncation**, done in `client` / `db_session` fixture
+  teardown, not autouse, so pure unit tests (`test_config.py`) never need Postgres.
+- **`tests/test_migrations.py` uses a dedicated database** (`docextract_migrations_test`,
+  created/dropped per test) so up/down can never disturb other tests; Alembic is
+  invoked via `asyncio.to_thread` because its env calls `asyncio.run`.
+- **`dependency_overrides` fixture yields `app.dependency_overrides`** and clears
+  it after each test; a temporary test-only route proves overriding `get_session`.
 - **Alembic URL comes from `Settings`**, not `alembic.ini` (single source of truth);
   `migrations/env.py` prefers an explicitly set `sqlalchemy.url` so tests can override.
 - **`DocumentStatus` stored by value** (`values_callable`) so Postgres sees
