@@ -2,7 +2,7 @@
 
 | Task | Status | Notes |
 |---|---|---|
-| 01 Foundation | in progress | Steps 1-6 done; awaiting finish-task |
+| 01 Foundation | built locally; CI pending push | Steps 1-6 done; criteria 1-4 verified; criterion 5 needs a push |
 | 02 Auth + upload API | not started | |
 | 03 Worker + LLM extraction | not started | |
 | 04 Observability, deploy, portfolio | not started | |
@@ -21,6 +21,7 @@ Docker pulls on this machine only work with `/usr/local/bin` off `PATH`
 (`PATH=/usr/bin:/bin docker ...`), because Docker 29 auto-detects the stale
 `docker-credential-pass` there.
 
-Next: `/finish-task 01-foundation` (acceptance evidence, README/PROGRESS tick,
-end-of-task summary + Defend it), then Task 02 on the owner's go-ahead. CI
-acceptance ("green on a pushed branch") requires the owner to push.
+Finish-task 01 done: summary + Defend it in `docs/task-01-summary.md`.
+Remaining: push a branch to make CI green (criterion 5), then owner says start
+Task 02 (`02-auth-upload-api.md`: API keys, upload/status/result endpoints,
+errors, isolation).

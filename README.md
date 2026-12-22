@@ -5,8 +5,9 @@ Upload an invoice or receipt, get validated structured JSON back.
 Built with FastAPI, Postgres (also the job queue), async SQLAlchemy 2.0, and the
 Anthropic SDK for extraction.
 
-> Status: **Task 01 (foundation) in progress.** Health endpoints only; no upload
-> or extraction yet. See `PROGRESS.md`.
+> Status: **Task 01 (foundation) built locally** — health endpoints only; no upload
+> or extraction yet. The CI workflow exists but has not been run (no remote/push yet).
+> See `PROGRESS.md` and `docs/task-01-summary.md`.
 
 ## Requirements
 
