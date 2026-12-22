@@ -55,7 +55,7 @@ One-line assumptions chosen when a task was ambiguous.
   `migrations/`, `alembic.ini`; uid `10001`; `HEALTHCHECK` on `/healthz`.
   `CMD` is uvicorn with `--factory --no-access-log`; migrations run with the same
   image via `alembic upgrade head`.
-- **CI uses `actions/checkout@v7` and `astral-sh/setup-uv@v10`** (bumped from
+- **CI uses `actions/checkout@v7` and `astral-sh/setup-uv@v10.4.2` (setup-uv has no floating major tag)** (bumped from
   v4/v5 after the first green run warned about the deprecated Node 20 runtime).
 - **Published at `github.com/mathif92/doc-extractor` (public)**, pushed via `gh`
   over HTTPS; git author/committer `mathif92 <mathif92@users.noreply.github.com>`.
